@@ -94,9 +94,9 @@ button:disabled{cursor:not-allowed}
 <dl style="margin: 0 0 28px; font-size: 19px">
 <div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #b9a88b"><dt>{{sessionName}}</dt><dd style="margin: 0">{{priceText}}</dd></div>
 <div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #b9a88b; font-weight: 600"><dt>Deposit by e-transfer</dt><dd style="margin: 0">{{depositText}}</dd></div>
-<div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #b9a88b; border-bottom: 1px solid #b9a88b"><dt>Left to pay [when]</dt><dd style="margin: 0">{{restText}}</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #b9a88b; border-bottom: 1px solid #b9a88b"><dt>Left to pay on the day of the shoot</dt><dd style="margin: 0">{{restText}}</dd></div>
 </dl>
-<label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer"><input type="checkbox" checked="{{agreed}}" onChange="{{setAgreed}}" style="width: 24px; height: 24px; margin: 1px 0 0; flex: none; accent-color: #17110a"><span>I agree to the deposit rules: [refund and rescheduling rules go here]</span></label>
+<label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer"><input type="checkbox" checked="{{agreed}}" onChange="{{setAgreed}}" style="width: 24px; height: 24px; margin: 1px 0 0; flex: none; accent-color: #17110a"><span>I agree to the deposit rules: the deposit is not refunded if I cancel. I can change the date once for free if I tell Mayor at least 48 hours before. If Mayor cancels, I get all of it back.</span></label>
 <p style="margin: 20px 0 0; color: #6b5c47">No payment on this site. The next button opens WhatsApp with your booking typed out. You press send, then e-transfer the deposit.</p>
 </sc-if>
 
@@ -181,7 +181,7 @@ let app;function draw(){const w=[];build(document.getElementById('view').content
 /* LIVE sends real bookings (the website build turns it on). ETRANSFER is the address clients pay. */
 const LIVE = true;
 const ETRANSFER = 'Mayorbee352@gmail.com';
-/* Prices in dollars. DEPOSIT_PERCENT is the part paid upfront,. */
+/* Prices in dollars. DEPOSIT_PERCENT is the part paid upfront. */
 const DEPOSIT_PERCENT = 50;
 const SESSIONS = [
 { name: '8 pictures', what: '+ 1 video', price: 300 },
