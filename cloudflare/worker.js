@@ -2,7 +2,7 @@
 const PRICES = {
   '8 pictures + 1 video': 300,
   '12 pictures + 1 video': 350,
-  '15 pictures + 1 video': 450,
+  '15 pictures + 1 video': 400,
   '20 pictures + 2 videos': 500,
   '25 pictures + 2 videos': 600,
 };
