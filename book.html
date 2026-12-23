@@ -181,8 +181,8 @@ let app;function draw(){const w=[];build(document.getElementById('view').content
 /* LIVE sends real bookings (the website build turns it on). ETRANSFER is the address clients pay. */
 const LIVE = true;
 const ETRANSFER = 'Mayorbee352@gmail.com';
-/* Prices in dollars. Set DEPOSIT_PERCENT to a number, like 30, once the deposit is decided. */
-const DEPOSIT_PERCENT = null;
+/* Prices in dollars. DEPOSIT_PERCENT is the part paid upfront,. */
+const DEPOSIT_PERCENT = 50;
 const SESSIONS = [
 { name: '8 pictures', what: '+ 1 video', price: 300 },
 { name: '12 pictures', what: '+ 1 video', price: 350 },
