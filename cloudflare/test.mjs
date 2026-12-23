@@ -1,0 +1,17 @@
+import assert from 'node:assert';
+import worker from './worker.js';
+let sent = [], fail = false;
+const env = { FROM_EMAIL: 'bookings@mayorshot.ca', BOOKING_EMAIL: 'to@example.com', ASSETS: { fetch: () => new Response('page') }, EMAIL: { send: async (m) => { if (fail) throw new Error('down'); sent.push(m); } } };
+const good = { package: '20 pictures + 2 videos', price: '$1', shoot: 'Birthday', date: 'Saturday, January 16, 2027', time: 'Golden hour', name: 'Test\nBcc: x@y.z', phone: '289 555 0100', email: 'test@example.com', location: 'Toronto', notes: 'line 1\nline 2' };
+const post = (b, h = {}) => worker.fetch(new Request('https://mayorshot.ca/api/book', { method: 'POST', body: typeof b === 'string' ? b : JSON.stringify(b), headers: h }), env);
+assert.equal((await post(good, { Origin: 'https://mayorshot.ca' })).status, 200);
+assert.equal(sent.length, 1); assert(!sent[0].subject.includes('\n')); assert(sent[0].text.includes('Price: $500') && sent[0].text.includes('e-transfer: $250')); assert.equal(sent[0].replyTo, 'test@example.com');
+assert.equal((await post(good, { Origin: 'https://evil.example' })).status, 403);
+assert.equal((await post({ ...good, phone: '' })).status, 400);
+assert.equal((await post({ ...good, email: 'nope' })).status, 400);
+assert.equal((await post({ ...good, package: 'constructor' })).status, 400);
+assert.equal((await post('nope')).status, 400); assert.equal((await post('null')).status, 400);
+assert.equal((await post('x'.repeat(9000))).status, 413);
+assert.equal((await worker.fetch(new Request('https://mayorshot.ca/api/book'), env)).status, 405);
+fail = true; assert.equal((await post(good)).status, 502); assert.equal(sent.length, 1);
+console.log('worker tests ok'); console.log(sent[0].subject + '\n' + sent[0].text);

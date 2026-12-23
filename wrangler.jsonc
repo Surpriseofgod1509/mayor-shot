@@ -1,0 +1,11 @@
+{
+  // Cloudflare setup. GitHub Pages ignores this file.
+  "name": "mayor-shot",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "rm -rf dist && mkdir dist && cp -r img video dist/ && cp cloudflare/*.html dist/" },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*", "/video/*"] },
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": { "BOOKING_EMAIL": "Mayorbee352@gmail.com", "FROM_EMAIL": "bookings@mayorshot.ca" },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Book a session, Mayor Shot</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#17110a}a:hover{color:#6b4a10}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b87a14;outline-offset:2px}
+button:disabled{cursor:not-allowed}
+@media (hover:hover) and (pointer:fine){.sms{display:none}}
+</style>
+<style>html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}sc-if{display:contents}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="view">
+<div style="background: #f7f4ec; color: #1c150e; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.55; min-height: 1000px">
+<header style="background: #120e0c">
+<div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 16px clamp(20px, 5vw, 64px); display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #f6f1e8; text-decoration: none; font-weight: 600; font-size: 18px"><img src="img/logo.jpg" alt="" style="width: 60px; height: 48px; object-fit: contain; mix-blend-mode: screen">Mayor Shot</a>
+<a href="https://wa.me/12898306858" style="color: #f7b84b; padding: 12px 0">Need help?</a>
+</div>
+</header>
+
+<main style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 48px clamp(20px, 5vw, 64px) 72px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 64px">
+<div style="flex: 1.8 1 420px; min-width: 0; max-width: 100%">
+<sc-if value="{{notDone}}" hint-placeholder-val="{{true}}">
+<p style="margin: 0 0 8px; color: #6b5c47">Step {{stepNo}} of 4</p>
+</sc-if>
+
+<sc-if value="{{s1}}" hint-placeholder-val="{{true}}">
+<h1 style="margin: 0 0 28px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(40px, 5vw, 60px); line-height: 1.02; letter-spacing: -0.015em">Pick <em>your package.</em></h1>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px">
+<sc-for list="{{sessions}}" as="x" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{x.on}}" onClick="{{x.pick}}" style="text-align: left; font: inherit; color: {{x.fg}}; background: {{x.bg}}; border: 1px solid {{x.bd}}; padding: 20px; cursor: pointer; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1.15">{{x.name}}</span><span style="font-weight: 600; white-space: nowrap">{{x.priceText}}</span></span>
+<span>{{x.what}}</span>
+</button>
+</sc-for>
+</div>
+<h2 style="margin: 36px 0 14px; font-size: 19px; font-weight: 600">What are we shooting?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{kinds}}" as="k" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{k.on}}" onClick="{{k.pick}}" style="font: inherit; padding: 11px 18px; border: 1px solid {{k.bd}}; background: {{k.bg}}; color: #1c150e; cursor: pointer">{{k.name}}</button>
+</sc-for>
+</div>
+<p style="margin: 20px 0 0">Planning a wedding? <a href="https://wa.me/12898306858">Message us for a price.</a></p>
+</sc-if>
+
+<sc-if value="{{s2}}" hint-placeholder-val="{{false}}">
+<h1 style="margin: 0 0 28px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(40px, 5vw, 60px); line-height: 1.02; letter-spacing: -0.015em">Pick <em>your date.</em></h1>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 40px">
+<div style="flex: 1.3 1 300px; min-width: 0">
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px">
+<button type="button" aria-label="Previous month" disabled="{{noPrev}}" onClick="{{prev}}" style="width: 48px; height: 48px; padding: 0; background: transparent; border: 0; color: #1c150e; opacity: {{prevOpacity}}; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4l-7 7 7 7"></path></svg></button>
+<strong style="font-size: 19px" aria-live="polite">{{month}}</strong>
+<button type="button" aria-label="Next month" onClick="{{next}}" style="width: 48px; height: 48px; padding: 0; background: transparent; border: 0; color: #1c150e; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4l7 7-7 7"></path></svg></button>
+</div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; color: #6b5c47; font-size: 15px; margin-bottom: 4px"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="35">
+<button type="button" aria-label="{{d.full}}" aria-pressed="{{d.on}}" disabled="{{d.off}}" onClick="{{d.pick}}" style="visibility: {{d.vis}}; height: 46px; padding: 0; font: inherit; font-weight: {{d.weight}}; border: 0; background: {{d.bg}}; color: {{d.fg}}; text-decoration: {{d.deco}}; cursor: pointer">{{d.n}}</button>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 240px; min-width: 0">
+<p style="margin: 10px 0 12px; font-weight: 600; font-size: 19px">Time of day</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{times}}" as="t" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}" style="font: inherit; text-align: left; display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; cursor: pointer"><span style="font-weight: 600">{{t.name}}</span><span>{{t.hours}}</span></button>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{s3}}" hint-placeholder-val="{{false}}">
+<h1 style="margin: 0 0 28px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(40px, 5vw, 60px); line-height: 1.02; letter-spacing: -0.015em">Your <em>details.</em></h1>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Name<input type="text" autocomplete="name" value="{{name}}" onChange="{{setName}}" style="font: inherit; font-weight: 400; min-width: 0; padding: 13px 14px; border: 1px solid #857355; background: #fffaf0; color: #1c150e"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Phone<input type="tel" autocomplete="tel" value="{{phone}}" onChange="{{setPhone}}" style="font: inherit; font-weight: 400; min-width: 0; padding: 13px 14px; border: 1px solid #857355; background: #fffaf0; color: #1c150e"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Email<input type="email" autocomplete="email" value="{{email}}" onChange="{{setEmail}}" style="font: inherit; font-weight: 400; min-width: 0; padding: 13px 14px; border: 1px solid #857355; background: #fffaf0; color: #1c150e"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Where is the shoot?<input type="text" value="{{place}}" onChange="{{setPlace}}" style="font: inherit; font-weight: 400; min-width: 0; padding: 13px 14px; border: 1px solid #857355; background: #fffaf0; color: #1c150e"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; margin-top: 20px">Anything we should know? (optional)<textarea rows="4" value="{{notes}}" onChange="{{setNotes}}" style="font: inherit; font-weight: 400; min-width: 0; padding: 13px 14px; border: 1px solid #857355; background: #fffaf0; color: #1c150e; resize: vertical"></textarea></label>
+</sc-if>
+
+<sc-if value="{{s4}}" hint-placeholder-val="{{false}}">
+<h1 style="margin: 0 0 28px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(40px, 5vw, 60px); line-height: 1.02; letter-spacing: -0.015em; text-wrap: balance">Check <em>your booking.</em></h1>
+<dl style="margin: 0 0 28px; font-size: 19px">
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #b9a88b"><dt>{{sessionName}}</dt><dd style="margin: 0">{{priceText}}</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #b9a88b; font-weight: 600"><dt>Deposit by e-transfer</dt><dd style="margin: 0">{{depositText}}</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #b9a88b; border-bottom: 1px solid #b9a88b"><dt>Left to pay on the day of the shoot</dt><dd style="margin: 0">{{restText}}</dd></div>
+</dl>
+<label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer"><input type="checkbox" checked="{{agreed}}" onChange="{{setAgreed}}" style="width: 24px; height: 24px; margin: 1px 0 0; flex: none; accent-color: #17110a"><span>I agree to the deposit rules: the deposit is not refunded if I cancel. I can change the date once for free if I tell Mayor at least 48 hours before. If Mayor cancels, I get all of it back.</span></label>
+<p style="margin: 20px 0 0; color: #6b5c47">No payment on this site. After you send the booking, you'll see where to e-transfer the deposit.</p>
+</sc-if>
+
+<sc-if value="{{s5}}" hint-placeholder-val="{{false}}">
+<h1 tabindex="-1" style="margin: 0 0 16px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(44px, 6vw, 68px); line-height: 1; letter-spacing: -0.025em">Almost there<em>{{comma}}.</em></h1>
+<p style="margin: 0 0 28px; font-size: 19px; max-width: 540px">Your booking request is in: {{sessionName}}, {{dateText}}, {{timeText}}. Send the deposit to lock in your date.</p>
+<sc-if value="{{demo}}" hint-placeholder-val="{{true}}"><p style="margin: 0 0 28px; background: #f7b84b; color: #17110a; padding: 14px 18px; font-weight: 600">This is a preview. Nothing was sent to Mayor.</p></sc-if>
+<section aria-label="E-transfer details" style="background: #fffaf0; border: 1px solid #17110a; padding: 24px; margin: 0 0 28px">
+<h2 style="margin: 0 0 14px; font-size: 21px; font-weight: 600">Send an Interac e-Transfer</h2>
+<dl style="margin: 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding: 12px 0; border-top: 1px solid #b9a88b"><dt>Amount</dt><dd style="margin: 0; font-weight: 600">{{depositText}}</dd></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding: 12px 0; border-top: 1px solid #b9a88b"><dt>Send to</dt><dd style="margin: 0; font-weight: 600">{{etransfer}}</dd></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding: 12px 0 0; border-top: 1px solid #b9a88b"><dt>Message</dt><dd style="margin: 0; font-weight: 600">{{memo}}</dd></div>
+</dl>
+</section>
+<p style="margin: 0 0 16px; max-width: 540px">You'll hear back once the deposit comes in. You can also send your booking on WhatsApp<span class="sms"> or by text</span> so Mayor sees it right away.</p>
+<p style="margin: 0 0 28px"><a href="{{waLink}}" style="display: inline-block; background: #f7b84b; color: #17110a; text-decoration: none; text-transform: uppercase; letter-spacing: .12em; font-size: 15px; font-weight: 600; padding: 17px 28px">Send on WhatsApp</a></p>
+<p class="sms" style="margin: 0 0 28px"><a href="{{smsLink}}" style="display: inline-block; background: transparent; color: #17110a; border: 1px solid #17110a; text-decoration: none; text-transform: uppercase; letter-spacing: .12em; font-size: 15px; font-weight: 600; padding: 16px 28px">Text it to Mayor</a></p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="index.html" style="background: #17110a; color: #f6f1e8; text-decoration: none; font-weight: 600; padding: 15px 28px">Back to the site</a><button type="button" onClick="{{restart}}" style="font: inherit; font-weight: 500; background: transparent; color: #17110a; border: 1px solid #857355; padding: 14px 28px; cursor: pointer">Start over</button></div>
+</sc-if>
+
+<sc-if value="{{notDone}}" hint-placeholder-val="{{true}}">
+<p role="alert" style="margin: 24px 0 0; min-height: 26px; color: #96200f; font-weight: 600">{{error}}</p>
+<sc-if value="{{failed}}" hint-placeholder-val="{{false}}"><p style="margin: 4px 0 12px"><a href="{{waLink}}" style="font-weight: 600">Send your booking on WhatsApp instead</a></p></sc-if>
+<div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 12px">
+<sc-if value="{{canBack}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{back}}" style="font: inherit; font-weight: 500; background: transparent; color: #17110a; text-transform: uppercase; letter-spacing: .12em; font-size: 15px; border: 1px solid #857355; padding: 15px 28px; cursor: pointer">Back</button></sc-if>
+<button type="button" disabled="{{sending}}" onClick="{{go}}" style="font: inherit; font-weight: 600; background: #17110a; color: #f6f1e8; text-transform: uppercase; letter-spacing: .12em; font-size: 15px; border: 1px solid #17110a; padding: 15px 32px; cursor: pointer">{{goLabel}}</button>
+</div>
+</sc-if>
+</div>
+
+<aside aria-label="Your booking" style="flex: 1 1 300px; min-width: 0; box-sizing: border-box; background: #211a15; color: #f6f1e8">
+<img src="img/car.jpg" alt="Woman holding red roses in front of a car at night" style="display: block; width: 100%; height: 220px; object-fit: cover; object-position: 50% 32%">
+<div style="padding: 28px">
+<h2 style="margin: 0 0 16px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.1">Your booking</h2>
+<dl style="margin: 0">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid #5b5042"><dt style="color: #c9bfae">Package</dt><dd style="margin: 0; text-align: right">{{sessionName}}</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid #5b5042"><dt style="color: #c9bfae">Shoot</dt><dd style="margin: 0; text-align: right">{{kindText}}</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid #5b5042"><dt style="color: #c9bfae">Date</dt><dd style="margin: 0; text-align: right">{{dateText}}</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid #5b5042"><dt style="color: #c9bfae">Time</dt><dd style="margin: 0; text-align: right">{{timeText}}</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid #5b5042"><dt style="color: #c9bfae">Price</dt><dd style="margin: 0; text-align: right">{{priceText}}</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0 0; border-top: 1px solid #5b5042; font-weight: 600; color: #f7b84b"><dt>Deposit</dt><dd style="margin: 0; text-align: right">{{depositText}}</dd></div>
+</dl>
+</div>
+</aside>
+</main>
+</div>
+</template>
+<noscript>Turn on JavaScript to see this page.</noscript>
+<script>
+class DCLogic{constructor(p){this.props=p||{}} setState(o){Object.assign(this.state,o);draw()}}
+const at=(p,c)=>p.trim().split('.').reduce((a,k)=>a==null?a:a[k],c);
+const lit=(p,c)=>p==='true'?true:p==='false'?false:at(p,c);
+const hole=s=>{const m=/^\{\{([^{}]*)\}\}$/.exec(s||'');return m&&m[1].trim()};
+const fill=(s,c)=>s.replace(/\{\{([^{}]*)\}\}/g,(_,p)=>{const v=lit(p.trim(),c);return v==null?'':v});
+function build(n,c,out){for(const k of n.childNodes){
+if(k.nodeType===3){out.push(document.createTextNode(fill(k.data,c)));continue}
+if(k.nodeType!==1)continue;
+const t=k.localName;
+if(t==='sc-if'){const w=[];if(lit(hole(k.getAttribute('value')),c))build(k,c,w);const e=document.createElement('sc-if');e.append(...w);out.push(e);continue}
+if(t==='sc-for'){for(const i of lit(hole(k.getAttribute('list')),c))build(k,{...c,[k.getAttribute('as')]:i},out);continue}
+const e=document.createElementNS(k.namespaceURI,k.localName);e._on={};
+for(const a of k.attributes){const h=hole(a.value),name=a.name.toLowerCase();
+if(name==='onclick'||name==='onchange'){e._on[name]=lit(h,c);continue}
+if(h!==null&&(name==='disabled'||name==='checked')){if(lit(h,c))e.setAttribute(name,'');continue}
+e.setAttribute(a.name,fill(a.value,c))}
+const w=[];build(k,c,w);e.append(...w);out.push(e)}}
+function bind(e){if(!e._on)return;const type=e.localName==='textarea'||(e.localName==='input'&&e.type!=='checkbox');
+if(e._on.onclick)e.onclick=e._on.onclick;if(e._on.onchange){if(type)e.oninput=e._on.onchange;else e.onchange=e._on.onchange}
+if(type&&e.hasAttribute('value')&&e.value!==e.getAttribute('value'))e.value=e.getAttribute('value');
+if(e.type==='checkbox')e.checked=e.hasAttribute('checked')}
+function all(e){if(e.nodeType!==1)return;bind(e);for(const k of e.childNodes)all(k)}
+function patch(p,next){const old=[...p.childNodes];next.forEach((n,i)=>{const o=old[i];
+if(!o){p.append(n);all(n);return}
+if(o.nodeType!==n.nodeType||o.nodeName!==n.nodeName){o.replaceWith(n);all(n);return}
+if(o.nodeType===3){if(o.data!==n.data)o.data=n.data;return}
+for(const a of [...o.attributes])if(!n.hasAttribute(a.name))o.removeAttribute(a.name);
+for(const a of n.attributes)if(o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value);
+o._on=n._on;patch(o,[...n.childNodes]);bind(o)});
+old.slice(next.length).forEach(o=>o.remove())}
+let app;function draw(){const w=[];build(document.getElementById('view').content,app.renderVals(),w);patch(document.getElementById('app'),w)}
+/* LIVE sends real bookings (the website build turns it on). ETRANSFER is the address clients pay. */
+const LIVE = true;
+const ETRANSFER = 'Mayorbee352@gmail.com';
+/* Prices in dollars. DEPOSIT_PERCENT is the part paid upfront. */
+const DEPOSIT_PERCENT = 50;
+const SESSIONS = [
+{ name: '8 pictures', what: '+ 1 video', price: 300 },
+{ name: '12 pictures', what: '+ 1 video', price: 350 },
+{ name: '15 pictures', what: '+ 1 video', price: 450 },
+{ name: '20 pictures', what: '+ 2 videos', price: 500 },
+{ name: '25 pictures', what: '+ 2 videos', price: 600 }
+];
+const KINDS = ['Portrait', 'Birthday', 'Couple', 'Family or kids', 'Event', 'Brand'];
+const TIMES = [['Morning', '8 to 11 am'], ['Midday', '11 am to 2 pm'], ['Afternoon', '2 to 5 pm'], ['Golden hour', '5 to 8 pm'], ['Evening', 'After 8 pm']];
+const BLANK = { step: 1, session: 0, kind: null, date: null, time: null, shift: 0, name: '', phone: '', email: '', place: '', notes: '', agreed: false, error: '', failed: false, sending: false };
+class Component extends DCLogic {
+constructor(props) { super(props); const p = Number(new URLSearchParams(location.search).get('package')); this.state = { ...BLANK, session: SESSIONS[p] ? p : 0 }; }
+check() {
+const s = this.state;
+if (s.step === 1 && s.kind === null) return 'Pick what we are shooting.';
+if (s.step === 2 && !s.date) return 'Pick a date to keep going.';
+if (s.step === 2 && s.time === null) return 'Pick a time of day to keep going.';
+if (s.step === 3 && !s.name.trim()) return 'Add your name.';
+if (s.step === 3 && !s.phone.trim()) return 'Add your phone number.';
+if (s.step === 3 && !/^\S+@\S+\.\S+$/.test(s.email.trim())) return 'Add an email address, like you@email.com.';
+if (s.step === 3 && !s.place.trim()) return 'Add where the shoot is. A city is fine.';
+if (s.step === 4 && !s.agreed) return 'Tick the box to agree to the deposit rules.';
+return '';
+}
+details() {
+const s = this.state, p = SESSIONS[s.session];
+return { package: p.name + ' ' + p.what, price: '$' + p.price, shoot: KINDS[s.kind] || '', date: s.date ? s.date.toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) : '', time: s.time === null ? '' : TIMES[s.time].join(', '), name: s.name.trim(), phone: s.phone.trim(), email: s.email.trim(), location: s.place.trim(), notes: s.notes.trim() };
+}
+async send() {
+if (!LIVE) return this.setState({ step: 5, error: '' });
+this.setState({ sending: true, error: '', failed: false });
+try {
+const r = await fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(this.details()) });
+if (!r.ok) throw new Error(r.status);
+this.setState({ step: 5, sending: false });
+window.scrollTo(0, 0);
+} catch (e) { this.setState({ sending: false, failed: true, error: "Your booking didn't go through. Try again, or use WhatsApp." }); }
+}
+renderVals() {
+const s = this.state, set = (o) => this.setState({ error: '', failed: false, ...o });
+const money = (n) => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
+const cur = SESSIONS[s.session], known = cur.price !== null && DEPOSIT_PERCENT !== null;
+const dep = known ? Math.round(cur.price * DEPOSIT_PERCENT) / 100 : 0;
+const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const first = new Date(now.getFullYear(), now.getMonth() + s.shift, 1);
+const count = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+const days = [];
+for (let i = 0; i < first.getDay(); i++) days.push({ n: '', full: 'Empty', on: false, off: true, vis: 'hidden', bg: 'transparent', fg: '#1c150e', weight: 400, deco: 'none', pick: () => {} });
+for (let n = 1; n <= count; n++) {
+const d = new Date(first.getFullYear(), first.getMonth(), n), off = d <= today, on = s.date !== null && +s.date === +d;
+days.push({ n: n, full: d.toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }), on: on, off: off, vis: 'visible', bg: on ? '#f7b84b' : off ? 'transparent' : '#fffaf0', fg: off ? '#75674f' : '#1c150e', weight: on ? 600 : 400, deco: off ? 'line-through' : 'none', pick: () => set({ date: d }) });
+}
+const msg = encodeURIComponent('Hi Mayor, I just booked on your site.\n' + Object.entries(this.details()).filter((x) => x[1]).map((x) => x[0][0].toUpperCase() + x[0].slice(1) + ': ' + x[1]).join('\n'));
+const field = (k) => (e) => set({ [k]: e.target.value });
+return {
+stepNo: s.step, notDone: s.step < 5, s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4, s5: s.step === 5,
+sessions: SESSIONS.map((x, i) => { const on = i === s.session; return { ...x, on: on, bg: on ? '#f7b84b' : '#fffaf0', fg: '#1c150e', bd: on ? '#17110a' : '#b9a88b', priceText: x.price === null ? 'from [$ price]' : money(x.price), pick: () => set({ session: i }) }; }),
+kinds: KINDS.map((n, i) => { const on = i === s.kind; return { name: n, on: on, bg: on ? '#f7b84b' : '#fffaf0', bd: on ? '#17110a' : '#b9a88b', pick: () => set({ kind: i }) }; }),
+kindText: s.kind === null ? 'Not picked yet' : KINDS[s.kind],
+days: days, month: first.toLocaleDateString('en-CA', { month: 'long', year: 'numeric' }),
+noPrev: s.shift === 0, prevOpacity: s.shift === 0 ? 0.35 : 1, prev: () => set({ shift: Math.max(0, s.shift - 1) }), next: () => set({ shift: s.shift + 1 }),
+times: TIMES.map((t, i) => { const on = i === s.time; return { name: t[0], hours: t[1], on: on, bg: on ? '#f7b84b' : '#fffaf0', fg: '#1c150e', bd: on ? '#17110a' : '#b9a88b', pick: () => set({ time: i }) }; }),
+name: s.name, phone: s.phone, email: s.email, place: s.place, notes: s.notes, agreed: s.agreed,
+setName: field('name'), setPhone: field('phone'), setEmail: field('email'), setPlace: field('place'), setNotes: field('notes'), setAgreed: (e) => set({ agreed: e.target.checked }),
+sessionName: cur.name + ' ' + cur.what, dateText: s.date ? s.date.toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }) : 'Not picked yet', timeText: s.time === null ? 'Not picked yet' : TIMES[s.time][0],
+priceText: cur.price === null ? '[$ price]' : money(cur.price), depositText: known ? money(dep) : '[$ deposit]', restText: known ? money(cur.price - dep) : '[$ balance]',
+comma: s.name.trim() ? ', ' + s.name.trim().split(' ')[0] : '',
+error: s.error, canBack: s.step > 1, back: () => set({ step: s.step - 1 }),
+go: () => { const e = this.check(); if (e) this.setState({ error: e }); else if (s.step === 4) this.send(); else set({ step: s.step + 1 }); },
+goLabel: ['Pick a date', 'Add your details', 'Review', s.sending ? 'Sending' : 'Send booking'][s.step - 1] || '',
+demo: !LIVE, sending: s.sending, failed: s.failed, etransfer: ETRANSFER,
+memo: (s.name.trim() || 'Your name') + ', ' + (s.date ? s.date.toLocaleDateString('en-CA', { month: 'short', day: 'numeric' }) : 'your date'),
+waLink: 'https://wa.me/12898306858?text=' + msg, smsLink: 'sms:+12898306858?&body=' + msg,
+restart: () => this.setState({ ...BLANK })
+};
+}
+}
+
+app=new Component({});draw();if(app.componentDidMount)app.componentDidMount();
+</script>
+</body>
+</html>
