@@ -11,6 +11,7 @@ body{margin:0}
 a{color:#17110a}a:hover{color:#6b4a10}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b87a14;outline-offset:2px}
 button:disabled{cursor:not-allowed}
+@media (hover:hover) and (pointer:fine){.sms{display:none}}
 </style>
 <style>html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}sc-if{display:contents}</style>
 </head>
@@ -101,9 +102,10 @@ button:disabled{cursor:not-allowed}
 
 <sc-if value="{{s5}}" hint-placeholder-val="{{false}}">
 <h1 tabindex="-1" style="margin: 0 0 16px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(44px, 6vw, 68px); line-height: 1; letter-spacing: -0.025em">Almost there<em>{{comma}}.</em></h1>
-<p style="margin: 0 0 28px; font-size: 19px; max-width: 540px">Press send in WhatsApp so Mayor gets your booking: {{sessionName}}, {{dateText}}, {{timeText}}. Then e-transfer the deposit to lock in your date.</p>
+<p style="margin: 0 0 28px; font-size: 19px; max-width: 540px">Press send in WhatsApp<span class="sms"> or text it</span> so Mayor gets your booking: {{sessionName}}, {{dateText}}, {{timeText}}. Then e-transfer the deposit to lock in your date.</p>
 <sc-if value="{{demo}}" hint-placeholder-val="{{true}}"><p style="margin: 0 0 28px; background: #f7b84b; color: #17110a; padding: 14px 18px; font-weight: 600">This is a preview. Nothing was sent to Mayor.</p></sc-if>
 <p style="margin: 0 0 28px"><a href="{{waLink}}" style="display: inline-block; background: #f7b84b; color: #17110a; text-decoration: none; text-transform: uppercase; letter-spacing: .12em; font-size: 15px; font-weight: 600; padding: 17px 28px">Open WhatsApp</a></p>
+<p class="sms" style="margin: 0 0 28px"><a href="{{smsLink}}" style="display: inline-block; background: transparent; color: #17110a; border: 1px solid #17110a; text-decoration: none; text-transform: uppercase; letter-spacing: .12em; font-size: 15px; font-weight: 600; padding: 16px 28px">Text it to Mayor</a></p>
 <section aria-label="E-transfer details" style="background: #fffaf0; border: 1px solid #17110a; padding: 24px; margin: 0 0 28px">
 <h2 style="margin: 0 0 14px; font-size: 21px; font-weight: 600">Send an Interac e-Transfer</h2>
 <dl style="margin: 0">
@@ -228,6 +230,7 @@ for (let n = 1; n <= count; n++) {
 const d = new Date(first.getFullYear(), first.getMonth(), n), off = d <= today, on = s.date !== null && +s.date === +d;
 days.push({ n: n, full: d.toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }), on: on, off: off, vis: 'visible', bg: on ? '#f7b84b' : off ? 'transparent' : '#fffaf0', fg: off ? '#75674f' : '#1c150e', weight: on ? 600 : 400, deco: off ? 'line-through' : 'none', pick: () => set({ date: d }) });
 }
+const msg = encodeURIComponent('Hi Mayor, I\'d like to book a session.\n' + Object.entries(this.details()).filter((x) => x[1]).map((x) => x[0][0].toUpperCase() + x[0].slice(1) + ': ' + x[1]).join('\n'));
 const field = (k) => (e) => set({ [k]: e.target.value });
 return {
 stepNo: s.step, notDone: s.step < 5, s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4, s5: s.step === 5,
@@ -247,7 +250,7 @@ go: () => { const e = this.check(); if (e) this.setState({ error: e }); else if 
 goLabel: ['Pick a date', 'Add your details', 'Review', 'Send on WhatsApp'][s.step - 1] || '',
 demo: !LIVE, sending: s.sending, failed: s.failed, etransfer: ETRANSFER,
 memo: (s.name.trim() || 'Your name') + ', ' + (s.date ? s.date.toLocaleDateString('en-CA', { month: 'short', day: 'numeric' }) : 'your date'),
-waLink: 'https://wa.me/12898306858?text=' + encodeURIComponent('Hi Mayor, I\'d like to book a session.\n' + Object.entries(this.details()).filter((x) => x[1]).map((x) => x[0][0].toUpperCase() + x[0].slice(1) + ': ' + x[1]).join('\n')),
+waLink: 'https://wa.me/12898306858?text=' + msg, smsLink: 'sms:+12898306858?&body=' + msg,
 restart: () => this.setState({ ...BLANK })
 };
 }
