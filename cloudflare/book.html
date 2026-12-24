@@ -3,7 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Pick your package, date and time. Photo and video packages from $300 in Toronto and the GTA.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mayor Shot">
+<meta property="og:title" content="Book a session with Mayor Shot">
+<meta property="og:description" content="Pick your package, date and time. Photo and video packages from $300 in Toronto and the GTA.">
+<meta property="og:url" content="https://mayorshot.ca/book">
+<meta property="og:image" content="https://mayorshot.ca/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Woman in a long fur coat holding red roses in front of a car at night">
+<meta name="twitter:card" content="summary_large_image">
 <title>Book a session, Mayor Shot</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <style>
@@ -97,22 +107,22 @@ button:disabled{cursor:not-allowed}
 <div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #b9a88b; border-bottom: 1px solid #b9a88b"><dt>Left to pay on the day of the shoot</dt><dd style="margin: 0">{{restText}}</dd></div>
 </dl>
 <label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer"><input type="checkbox" checked="{{agreed}}" onChange="{{setAgreed}}" style="width: 24px; height: 24px; margin: 1px 0 0; flex: none; accent-color: #17110a"><span>I agree to the deposit rules: the deposit is not refunded if I cancel. I can change the date once for free if I tell Mayor at least 48 hours before. If Mayor cancels, I get all of it back.</span></label>
-<p style="margin: 20px 0 0; color: #6b5c47">No payment on this site. After you send the booking, you'll see where to e-transfer the deposit.</p>
+<p style="margin: 20px 0 0; color: #6b5c47">No payment on this site. Mayor confirms your date first, then you e-transfer the deposit.</p>
 </sc-if>
 
 <sc-if value="{{s5}}" hint-placeholder-val="{{false}}">
 <h1 tabindex="-1" style="margin: 0 0 16px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(44px, 6vw, 68px); line-height: 1; letter-spacing: -0.025em">Almost there<em>{{comma}}.</em></h1>
-<p style="margin: 0 0 28px; font-size: 19px; max-width: 540px">Your booking request is in: {{sessionName}}, {{dateText}}, {{timeText}}. Send the deposit to lock in your date.</p>
+<p style="margin: 0 0 28px; font-size: 19px; max-width: 540px">Your booking request is in: {{sessionName}}, {{dateText}}, {{timeText}}. Don't send the deposit yet. Mayor will check that the date is open and get back to you.</p>
 <sc-if value="{{demo}}" hint-placeholder-val="{{true}}"><p style="margin: 0 0 28px; background: #f7b84b; color: #17110a; padding: 14px 18px; font-weight: 600">This is a preview. Nothing was sent to Mayor.</p></sc-if>
 <section aria-label="E-transfer details" style="background: #fffaf0; border: 1px solid #17110a; padding: 24px; margin: 0 0 28px">
-<h2 style="margin: 0 0 14px; font-size: 21px; font-weight: 600">Send an Interac e-Transfer</h2>
+<h2 style="margin: 0 0 14px; font-size: 21px; font-weight: 600">Once your date is confirmed, send an Interac e-Transfer</h2>
 <dl style="margin: 0">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding: 12px 0; border-top: 1px solid #b9a88b"><dt>Amount</dt><dd style="margin: 0; font-weight: 600">{{depositText}}</dd></div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding: 12px 0; border-top: 1px solid #b9a88b"><dt>Send to</dt><dd style="margin: 0; font-weight: 600">{{etransfer}}</dd></div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding: 12px 0 0; border-top: 1px solid #b9a88b"><dt>Message</dt><dd style="margin: 0; font-weight: 600">{{memo}}</dd></div>
 </dl>
 </section>
-<p style="margin: 0 0 16px; max-width: 540px">You'll hear back once the deposit comes in. You can also send your booking on WhatsApp<span class="sms"> or by text</span> so Mayor sees it right away.</p>
+<p style="margin: 0 0 16px; max-width: 540px">Take a screenshot so you have these details for later. You can also send your booking on WhatsApp<span class="sms"> or by text</span> so Mayor sees it right away.</p>
 <p style="margin: 0 0 28px"><a href="{{waLink}}" style="display: inline-block; background: #f7b84b; color: #17110a; text-decoration: none; text-transform: uppercase; letter-spacing: .12em; font-size: 15px; font-weight: 600; padding: 17px 28px">Send on WhatsApp</a></p>
 <p class="sms" style="margin: 0 0 28px"><a href="{{smsLink}}" style="display: inline-block; background: transparent; color: #17110a; border: 1px solid #17110a; text-decoration: none; text-transform: uppercase; letter-spacing: .12em; font-size: 15px; font-weight: 600; padding: 16px 28px">Text it to Mayor</a></p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="index.html" style="background: #17110a; color: #f6f1e8; text-decoration: none; font-weight: 600; padding: 15px 28px">Back to the site</a><button type="button" onClick="{{restart}}" style="font: inherit; font-weight: 500; background: transparent; color: #17110a; border: 1px solid #857355; padding: 14px 28px; cursor: pointer">Start over</button></div>

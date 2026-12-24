@@ -36,7 +36,9 @@ async function book(request, env) {
     `Package: ${b.package}`, `Shoot: ${b.shoot}`, `Date: ${b.date}`, `Time: ${b.time}`, `Location: ${b.location}`, '',
     `Price: $${price}`, `Deposit to expect by e-transfer: $${price / 2}`, `Left to pay on the day: $${price / 2}`, '',
     `Notes: ${notes || 'none'}`, '',
-    'Reply to this email to answer the client.',
+    'Check that the date is open, then reply to this email to answer the client.', '',
+    'If the date is open, you can copy this:', '',
+    `Hi ${b.name.split(' ')[0]}, ${b.date} is open. To lock it in, send the $${price / 2} deposit by Interac e-Transfer to ${env.BOOKING_EMAIL}. Put your name and the date in the message. The other $${price / 2} is due on the day of the shoot, before we start.`,
   ].join('\n');
 
   try {

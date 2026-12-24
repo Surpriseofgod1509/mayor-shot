@@ -5,7 +5,7 @@ const env = { FROM_EMAIL: 'bookings@mayorshot.ca', BOOKING_EMAIL: 'to@example.co
 const good = { package: '20 pictures + 2 videos', price: '$1', shoot: 'Birthday', date: 'Saturday, January 16, 2027', time: 'Golden hour', name: 'Test\nBcc: x@y.z', phone: '289 555 0100', email: 'test@example.com', location: 'Toronto', notes: 'line 1\nline 2' };
 const post = (b, h = {}) => worker.fetch(new Request('https://mayorshot.ca/api/book', { method: 'POST', body: typeof b === 'string' ? b : JSON.stringify(b), headers: h }), env);
 assert.equal((await post(good, { Origin: 'https://mayorshot.ca' })).status, 200);
-assert.equal(sent.length, 1); assert(!sent[0].subject.includes('\n')); assert(sent[0].text.includes('Price: $500') && sent[0].text.includes('e-transfer: $250')); assert.equal(sent[0].replyTo, 'test@example.com');
+assert.equal(sent.length, 1); assert(!sent[0].subject.includes('\n')); assert(sent[0].text.includes('Price: $500') && sent[0].text.includes('e-transfer: $250')); assert.equal(sent[0].replyTo, 'test@example.com'); assert(sent[0].text.includes('send the $250 deposit by Interac e-Transfer to to@example.com'));
 assert.equal((await post(good, { Origin: 'https://evil.example' })).status, 403);
 assert.equal((await post({ ...good, phone: '' })).status, 400);
 assert.equal((await post({ ...good, email: 'nope' })).status, 400);
